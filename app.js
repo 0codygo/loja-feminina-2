@@ -1273,7 +1273,7 @@
     return '<div class="produto-cores" role="group" aria-label="Escolha a cor de ' +
       escaparHTML(produto.nome) + '">' + produto.cores.map(function (cor) {
         var hex = cor.hex || (typeof CORES_HEX !== "undefined"
-          ? CORES_HEX[normalizar(cor.nome)] : null) || "#d8c3c9";
+          ? CORES_HEX[normalizar(cor.nome)] : null) || "#c3d8d8";
         var ativa = escolhida === cor.nome;
         return '<button type="button" class="produto-cor-bolinha' +
           (cor.disponivel ? "" : " is-indisponivel") +
@@ -2786,7 +2786,7 @@
         ? CORES_HEX[normalizar(opcao.nome)] : null);
       var amostra = ehCor
         ? '<span class="amostra-cor" style="background:' +
-          escaparHTML(hex || "#d8c3c9") + '" aria-hidden="true"></span>' : "";
+          escaparHTML(hex || "#c3d8d8") + '" aria-hidden="true"></span>' : "";
       return '<button type="button" class="quickview__opcao' +
         (ativa ? " is-escolhida" : "") +
         (opcao.disponivel ? "" : " is-indisponivel") + '"' +
@@ -3654,11 +3654,11 @@
       ["marinho", "#24466e"], ["esmeralda", "#1f7a5c"],
       ["lilas", "#b79ce0"], ["menta", "#9fd3bd"],
       ["pessego", "#f2b28c"], ["mostarda", "#d9a441"],
-      ["champagne", "#e8cfa8"], ["vinho", "#7a1f3d"],
-      ["vermelho", "#b91c3c"], ["laranja", "#e07b39"],
+      ["champagne", "#e8cfa8"], ["vinho", "#1f7a78"],
+      ["vermelho", "#178b89"], ["laranja", "#e07b39"],
       ["amarelo", "#e9c46a"], ["roxo", "#7b5ea7"],
       ["verde", "#3f7d5a"], ["azul", "#7fb2d9"],
-      ["rosa", "#efa8bc"], ["nude", "#d9b08c"],
+      ["rosa", "#afe8e7"], ["nude", "#d9b08c"],
       ["bege", "#d9c3a5"], ["cinza", "#9aa0a6"],
       ["branco", "#faf5ef"], ["preto", "#2b2430"]
     ];
@@ -5434,8 +5434,8 @@
     { valor: "mais-vendidos", rotulo: "Mais vendidos", icone: "icon-grafico" }
   ];
   var CORES_HEX = {
-    preto: "#2b2b2b", branco: "#ffffff", vermelho: "#c81e3a", rosa: "#f2a9c0",
-    nude: "#e3c2a8", champagne: "#e8d5b0", vinho: "#7a1233", sortidas: "#c98bb0",
+    preto: "#2b2b2b", branco: "#ffffff", vermelho: "#18918f", rosa: "#b2e9e8",
+    nude: "#e3c2a8", champagne: "#e8d5b0", vinho: "#147877", sortidas: "#8bc9c8",
     azul: "#5b8dd9", verde: "#4caf7d", marrom: "#8a5a3b", bege: "#e6d7c3",
     cinza: "#9aa0a6", dourado: "#d4af37", cru: "#efe6da"
   };
@@ -5722,9 +5722,9 @@
       caixaCores.innerHTML = cores.length ? cores.map(function (c) {
         var chave = normalizar(c.nome);
         var ativo = !!estado.filtroCores[chave];
-        var hex = CORES_HEX[chave] || "#e8a7ba";
+        var hex = CORES_HEX[chave] || "#a9e6e5";
         var fundo = chave === "sortidas"
-          ? "conic-gradient(#c81e3a,#f2a9c0,#e8d5b0,#5b8dd9,#4caf7d,#c81e3a)" : hex;
+          ? "conic-gradient(#18918f,#b2e9e8,#e8d5b0,#5b8dd9,#4caf7d,#18918f)" : hex;
         var clara = ["branco","nude","champagne","bege","cru","rosa"].indexOf(chave) !== -1;
         return '<button type="button" class="categoria-filtro-cor' + (ativo ? " is-active" : "") + (clara ? " is-clara" : "") + '"' +
           ' data-filtro-cor="' + escaparHTML(chave) + '" aria-pressed="' + ativo + '"' +
